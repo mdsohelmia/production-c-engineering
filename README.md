@@ -1,7 +1,5 @@
 # Production C Engineering Skill
 
-[![skills.sh](https://skills.sh/b/mdsohelmia/production-c-engineering)](https://skills.sh/mdsohelmia/production-c-engineering)
-
 Universal, reusable Agent Skill for production-grade C engineering.
 
 ## Contents
