@@ -1,6 +1,6 @@
 ---
 name: production-c-engineering
-description: Engineer, build, review, refactor, optimize, debug, test, and maintain production-grade C software. Use for new C projects, existing codebases, systems programming, embedded software, networking, storage, databases, operating systems, high-performance applications, security reviews, and performance optimization.
+description: Use when writing, reviewing, refactoring, debugging, testing, or optimizing C code (.c/.h files), including memory leaks, segfaults, use-after-free, buffer overflows, undefined behavior, data races, struct layout, sanitizer failures, and CMake builds for C projects.
 license: MIT
 compatibility: C17 baseline; adapt to C11, C23, embedded toolchains, operating systems, and project-specific constraints when required.
 metadata:
@@ -254,6 +254,21 @@ Load only references relevant to the task:
 - `references/testing-debugging.md`
 - `references/build-systems.md`
 - `references/code-review.md`
+
+## 17. Bundled scripts and configurations
+
+Paths are relative to this skill's directory. Prefer the project's own build, test, and lint commands when they exist.
+
+| When | Run |
+|---|---|
+| Verify a CMake project builds and its tests pass | `bash scripts/check-build.sh [source_dir] [build_dir]` |
+| Check for memory errors and undefined behavior | `bash scripts/run-sanitizers.sh [source_dir] [build_dir]` |
+| Check formatting without modifying files | `bash scripts/check-format.sh [root]` |
+
+- The build and sanitizer scripts require CMake 3.20+ and fail when no tests are registered.
+- `run-sanitizers.sh` detects leaks on Linux only. On other platforms, a pass says nothing about leaks.
+- `check-format.sh` uses the project's `.clang-format`, or `assets/clang-format` if there is none.
+- For a project with no configuration, offer `assets/clang-format` and `assets/clang-tidy` as `.clang-format` and `.clang-tidy`. Never overwrite existing ones.
 
 ## Final rule
 
