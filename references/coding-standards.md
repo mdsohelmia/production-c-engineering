@@ -40,10 +40,7 @@ Use ISO C17 unless the project requires another standard. Follow the repository'
 
 ## Compiler diagnostics
 
-Recommended starting warnings for GCC/Clang:
-
-    -Wall -Wextra -Wpedantic -Wconversion -Wshadow
-    -Wstrict-prototypes -Wmissing-prototypes -Wformat=2
+Use the warning baseline in `build-systems.md`.
 
 Treat warnings as defects to understand, not noise to suppress. Use narrow, documented suppressions only when necessary.
 

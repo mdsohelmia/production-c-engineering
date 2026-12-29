@@ -6,7 +6,7 @@ Universal, reusable Agent Skill for production-grade C engineering.
 
 - `SKILL.md`: primary instructions and task routing.
 - `references/`: focused engineering guidance loaded as needed.
-- `scripts/`: optional formatting, build, and sanitizer helpers.
+- `scripts/`: optional helpers for formatting, CMake builds, sanitizers, and checking single files.
 - `assets/`: starter clang-format and clang-tidy configurations.
 
 ## Install
