@@ -1,5 +1,7 @@
 # Production C Engineering Skill
 
+[![skills.sh](https://skills.sh/b/mdsohelmia/production-c-engineering)](https://skills.sh/mdsohelmia/production-c-engineering)
+
 Universal, reusable Agent Skill for production-grade C engineering.
 
 ## Contents
@@ -11,7 +13,17 @@ Universal, reusable Agent Skill for production-grade C engineering.
 
 ## Install
 
-### Claude Code
+### Quick install
+
+With Node.js installed, this works for Claude Code, Cursor, Codex, and other supported agents:
+
+```bash
+npx skills add mdsohelmia/production-c-engineering
+```
+
+To update it later, run `npx skills update`.
+
+### Claude Code with git
 
 For all your projects:
 
@@ -39,13 +51,13 @@ The skill loads automatically when you work on C code. In Claude Code, you can a
 /production-c-engineering review src/parser.c
 ```
 
-### Update
+### Update a git install
 
 ```bash
 git -C ~/.claude/skills/production-c-engineering pull
 ```
 
-### Uninstall
+### Uninstall a git install
 
 ```bash
 rm -rf ~/.claude/skills/production-c-engineering
