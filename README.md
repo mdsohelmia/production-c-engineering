@@ -11,17 +11,63 @@ Universal, reusable Agent Skill for production-grade C engineering.
 
 ## Install
 
-Copy the `production-c-engineering` directory into the skills directory supported by your agent.
+### Claude Code
 
-The skill requires no specific application framework or hardware platform. Adapt compiler flags and scripts to the target environment.
+For all your projects:
+
+```bash
+git clone https://github.com/mdsohelmia/production-c-engineering.git ~/.claude/skills/production-c-engineering
+```
+
+For one project only, run this from the project's root:
+
+```bash
+git clone https://github.com/mdsohelmia/production-c-engineering.git .claude/skills/production-c-engineering
+```
+
+If the skill does not appear, restart Claude Code.
+
+### Other agents
+
+Clone the repository into the skills directory your agent supports. Keep the folder name `production-c-engineering`.
+
+### Use
+
+The skill loads automatically when you work on C code. In Claude Code, you can also run it directly:
+
+```text
+/production-c-engineering review src/parser.c
+```
+
+### Update
+
+```bash
+git -C ~/.claude/skills/production-c-engineering pull
+```
+
+### Uninstall
+
+```bash
+rm -rf ~/.claude/skills/production-c-engineering
+```
+
+### Script requirements
+
+The scripts are optional. They need Bash and a C compiler, plus:
+
+| Script | Also needs |
+|---|---|
+| `check-files.sh` | Clang for static analysis (skipped if missing) |
+| `check-build.sh`, `run-sanitizers.sh` | CMake 3.20+ with CTest |
+| `check-format.sh` | `clang-format` 14+ (no compiler needed) |
+
+They have been tested on macOS, but not yet on Linux.
 
 ## Validate
 
 If `skills-ref` is installed:
 
     skills-ref validate ./production-c-engineering
-
-The scripts are optional and assume Bash, CMake, CTest, and relevant tools are installed. Review them before use.
 
 ## Notes
 
